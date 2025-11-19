@@ -1,0 +1,224 @@
+:root {
+  --bg-start: #0f172a;
+  --bg-end: #0b1220;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --accent: #60a5fa;
+  --accent-2: #7c3aed;
+  --glass: rgba(255, 255, 255, 0.06);
+  --muted: rgba(255, 255, 255, 0.7);
+  --danger: #fb7185;
+  --radius: 14px;
+  --shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  color-scheme: dark;
+}
+
+/* Page layout */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-size: 16px;
+  color: #e6eef8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Card */
+.page {
+  width: 100%;
+  max-width: 820px;
+}
+.card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+}
+
+/* Title */
+.card__title {
+  margin: 0 0 16px 0;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.2px;
+}
+
+/* Form layout */
+.converter {
+  display: grid;
+  gap: 14px;
+  align-items: end;
+  grid-template-columns: 1fr;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field__label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.field__input,
+.field__select {
+  appearance: none;
+  border: none;
+  outline: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--glass);
+  color: inherit;
+  font-size: 1rem;
+  width: 100%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.field__select {
+  padding-right: 36px;
+}
+
+/* Row with two selects and swap button */
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.swap-btn {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  border: none;
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 18px rgba(12, 24, 64, 0.45);
+  cursor: pointer;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: white;
+  box-shadow: 0 8px 18px rgba(12, 24, 64, 0.45);
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+/* Output area */
+.output {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  min-height: 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+}
+
+.loader {
+  width: 34px;
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  animation: pulse 900ms linear infinite;
+  margin-bottom: 6px;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scaleX(0.2);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.2);
+    opacity: 0.6;
+  }
+}
+
+.result {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.rate {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Footer */
+.card__footer {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (min-width: 720px) {
+  .converter {
+    grid-template-columns: 1fr;
+  }
+  .row {
+    gap: 14px;
+  }
+  .field__input,
+  .field__select {
+    font-size: 1.05rem;
+    padding: 14px 16px;
+  }
+}

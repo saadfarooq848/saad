@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" aria-labelledby="title">
+        <h1 id="title" class="card__title">Currency Converter</h1>
+
+        <form
+          id="converter-form"
+          class="converter"
+          autocomplete="off"
+          onsubmit="return false;"
+        >
+          <label class="field">
+            <span class="field__label">Amount</span>
+            <input
+              id="amount"
+              class="field__input"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="any"
+              placeholder="Enter amount"
+              required
+            />
+          </label>
+
+          <div class="row">
+            <label class="field">
+              <span class="field__label">From</span>
+              <select
+                id="from-currency"
+                class="field__select js-from"
+                aria-label="From currency"
+              >
+                <!-- common currencies; you can populate more with JS -->
+                <option value="USD">USD — US Dollar</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="PKR">PKR — Pakistani Rupee</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+              </select>
+            </label>
+
+            <button
+              id="swap-btn"
+              class="swap-btn"
+              title="Swap currencies"
+              aria-label="Swap currencies"
+            >
+              ⇄
+            </button>
+
+            <label class="field">
+              <span class="field__label">To</span>
+              <select
+                id="to-currency"
+                class="field__select js-to"
+                aria-label="To currency"
+              >
+                <option value="PKR">PKR — Pakistani Rupee</option>
+                <option value="USD">USD — US Dollar</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="convert-btn" class="btn js-btn" type="button">
+              Convert
+            </button>
+            <button id="reset-btn" class="btn btn-ghost" type="button">
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <div id="output" class="output" aria-live="polite">
+          <div id="loader" class="loader" hidden></div>
+          <p id="result" class="result js-result">
+            Enter amount and press Convert
+          </p>
+          <p id="rate" class="rate" hidden></p>
+          <p id="error" class="error" hidden></p>
+        </div>
+
+        <footer class="card__footer">
+          Tip: This HTML + CSS are ready — add your JavaScript to fetch live
+          rates and update #result and #rate.
+        </footer>
+      </section>
+    </main>
+
+    <!-- Your JS file goes here -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
